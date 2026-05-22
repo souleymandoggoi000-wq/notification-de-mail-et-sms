@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | Admin CampusResidence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root{--bg:#060b14;--surface:#0d1329;--surface2:#111a33;--border:#1a2540;--text:#e8edf5;--text2:#8895b3;--text3:#5a6780;--accent:#4f8fff;--success:#22c55e;--warning:#f59e0b;--danger:#ef4444;--gradient:linear-gradient(135deg,#4f8fff,#6d5dfc);--radius:12px;--radius-lg:16px;--font:'Inter',sans-serif;--font2:'Space Grotesk',sans-serif;--sidebar-w:250px;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex;min-height:100vh;}
+        .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);padding:20px 14px;z-index:90;}
+        .sidebar h2{font-family:var(--font2);font-size:1.1rem;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+        .sidebar h2 i{color:var(--accent);}
+        .sidebar a{display:flex;align-items:center;gap:10px;padding:10px 14px;color:var(--text2);text-decoration:none;border-radius:8px;font-size:0.85rem;margin-bottom:2px;transition:all 0.2s;}
+        .sidebar a:hover,.sidebar a.active{background:rgba(79,143,255,0.1);color:var(--accent);}
+        .sidebar a i{width:20px;text-align:center;}
+        .main{margin-left:var(--sidebar-w);padding:28px;flex:1;}
+        .main h1{font-family:var(--font2);font-size:1.6rem;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+        .main h1 i{color:var(--accent);}
+        .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px;}
+        .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;}
+        .stat-value{font-family:var(--font2);font-size:1.8rem;font-weight:800;}
+        .stat-label{font-size:0.75rem;color:var(--text2);}
+        .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px;}
+        .card h3{font-family:var(--font2);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+        .card h3 i{color:var(--accent);}
+        table{width:100%;border-collapse:collapse;}
+        th{padding:10px 14px;text-align:left;font-weight:600;color:var(--text3);font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid var(--border);background:var(--surface2);}
+        td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:0.83rem;}
+        .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:0.68rem;font-weight:600;}
+        .badge-success{background:rgba(34,197,94,0.1);color:#22c55e;}
+        .badge-warning{background:rgba(245,158,11,0.1);color:#f59e0b;}
+        .badge-info{background:rgba(79,143,255,0.1);color:#4f8fff;}
+        .btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:0.8rem;display:inline-flex;align-items:center;gap:6px;}
+        .btn-primary{background:var(--accent);color:#fff;}
+        .btn-success{background:var(--success);color:#fff;}
+        .btn-warning{background:var(--warning);color:#000;}
+        .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}
+        .btn:hover{opacity:0.9;}
+        @media(max-width:768px){.sidebar{display:none;}.main{margin-left:0;}}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2><i class="fas fa-building-columns"></i> CampusResidence</h2>
+        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de Bord</a>
+        <a href="reservations.html"><i class="fas fa-calendar-check"></i> Réservations</a>
+        <a href="notifications.html" class="active"><i class="fas fa-bell"></i> Notifications</a>
+        <a href="../index.html"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+    </aside>
+
+    <main class="main">
+        <h1><i class="fas fa-bell"></i> Gestion des Notifications</h1>
+
+        <div class="stats-row" id="statsRow"></div>
+
+        <div class="card">
+            <h3><i class="fas fa-paper-plane"></i> Envoyer une Notification Manuelle</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+                <select id="notifType" style="padding:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;">
+                    <option value="payment_reminder">💰 Rappel de Paiement</option>
+                    <option value="reservation_confirmation">✅ Confirmation Réservation</option>
+                    <option value="payment_confirmation">💳 Confirmation Paiement</option>
+                    <option value="preavis_reminder">📅 Rappel Départ</option>
+                </select>
+                <select id="notifReservation" style="padding:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;">
+                    <option value="">Choisir une réservation</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="sendManualNotification()"><i class="fas fa-paper-plane"></i> Envoyer la Notification</button>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-envelope"></i> Emails Envoyés</h3>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Destinataire</th><th>Sujet</th><th>Statut</th></tr></thead><tbody id="emailsTable"></tbody></table></div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-sms"></i> SMS Envoyés</h3>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Numéro</th><th>Message</th><th>Statut</th></tr></thead><tbody id="smsTable"></tbody></table></div>
+        </div>
+    </main>
+
+    <script src="../js/notifications.js"></script>
+    <script>
+        function getDB() { const s = localStorage.getItem('campus_residence_db_v9'); return s ? JSON.parse(s) : { reservations: [] }; }
+
+        function renderStats() {
+            const emails = JSON.parse(localStorage.getItem('campus_sent_emails') || '[]');
+            const sms = JSON.parse(localStorage.getItem('campus_sent_sms') || '[]');
+            const history = JSON.parse(localStorage.getItem('campus_notifications_history') || '[]');
+            document.getElementById('statsRow').innerHTML = `
+                <div class="stat-card"><div class="stat-value" style="color:var(--accent);">${history.length}</div><div class="stat-label">Notifications envoyées</div></div>
+                <div class="stat-card"><div class="stat-value" style="color:var(--success);">${emails.length}</div><div class="stat-label">Emails envoyés</div></div>
+                <div class="stat-card"><div class="stat-value" style="color:var(--warning);">${sms.length}</div><div class="stat-label">SMS envoyés</div></div>
+                <div class="stat-card"><div class="stat-value" style="color:var(--danger);">${history.filter(h => h.type === 'payment_reminder').length}</div><div class="stat-label">Rappels paiement</div></div>
+            `;
+        }
+
+        function renderTables() {
+            const emails = JSON.parse(localStorage.getItem('campus_sent_emails') || '[]').reverse();
+            const sms = JSON.parse(localStorage.getItem('campus_sent_sms') || '[]').reverse();
+            document.getElementById('emailsTable').innerHTML = emails.slice(0,20).map(e => `<tr><td>${new Date(e.sentAt).toLocaleString('fr-FR')}</td><td>${e.to}</td><td>${e.subject}</td><td><span class="badge badge-success">Envoyé</span></td></tr>`).join('') || '<tr><td colspan="4">Aucun email</td></tr>';
+            document.getElementById('smsTable').innerHTML = sms.slice(0,20).map(s => `<tr><td>${new Date(s.sentAt).toLocaleString('fr-FR')}</td><td>${s.to}</td><td>${s.message.substring(0,80)}...</td><td><span class="badge badge-success">Envoyé</span></td></tr>`).join('') || '<tr><td colspan="4">Aucun SMS</td></tr>';
+        }
+
+        function loadReservations() {
+            const db = getDB();
+            const select = document.getElementById('notifReservation');
+            select.innerHTML = '<option value="">Choisir une réservation</option>' + (db.reservations||[]).map(r => `<option value="${r.id}">${r.id} - ${r.clientName} (${r.roomId})</option>`).join('');
+        }
+
+        function sendManualNotification() {
+            const type = document.getElementById('notifType').value;
+            const resId = document.getElementById('notifReservation').value;
+            if (!resId) { alert('Sélectionnez une réservation'); return; }
+            const db = getDB();
+            const reservation = (db.reservations||[]).find(r => r.id === resId);
+            if (!reservation) { alert('Réservation non trouvée'); return; }
+
+            switch(type) {
+                case 'payment_reminder': Notifications.sendPaymentReminder(reservation); break;
+                case 'reservation_confirmation': Notifications.sendReservationConfirmation(reservation); break;
+                case 'payment_confirmation': Notifications.sendPaymentConfirmation(reservation); break;
+            }
+            alert('✅ Notification envoyée !');
+            renderStats(); renderTables();
+        }
+
+        renderStats(); renderTables(); loadReservations();
+        setInterval(() => { renderStats(); renderTables(); }, 10000);
+    </script>
+</body>
+</html>
